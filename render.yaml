@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: banera-join-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHANNEL_ID
+        value: "@banera_exe"
+      - key: CHANNEL_URL
+        value: "https://t.me/banera_exe"
+      - key: BOT_NAME
+        value: "BANERA BOT"
+      - key: BUTTON_1_NAME
+        sync: false
+      - key: BUTTON_2_NAME
+        sync: false
+      - key: BUTTON_3_NAME
+        sync: false
+      - key: BUTTON_4_NAME
+        sync: false
+      - key: OPEN_BUTTON_INDEX
+        value: "1"
+      - key: PORT
+        value: "10000"
