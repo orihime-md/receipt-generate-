@@ -1,4 +1,3 @@
-
 """OPay receipt filler.
 
 Collects details step-by-step in chat, then renders them onto the blank
@@ -198,7 +197,6 @@ def render_receipt(
     GREEN = (27, 166, 137)
     GRAY = (145, 145, 145)
     DARK = (51, 51, 51)
-    NOTICE = (174, 54, 54)
 
     # Coordinates and font sizes are in the 540 x 794 reference-image space.
     # 1) Amount — centered in the open space above the success line.
@@ -245,10 +243,6 @@ def render_receipt(
 
     put_text((484, 535), _gen_session_id(), 15, GRAY,
              max_w=290, anchor="rm")
-
-    # Keep generated examples unmistakably labeled as non-transaction samples.
-    put_text((270, 268), "SAMPLE — NOT A REAL TRANSACTION", 12, NOTICE,
-             bold=True, max_w=360)
 
     out = canvas.resize((w, h), Image.LANCZOS)
     buf = BytesIO()
@@ -340,12 +334,6 @@ def _prompt_text(step: str, error: Optional[str] = None) -> str:
 
 async def start_flow(message: Message) -> None:
     """message here is the bot's own menu message (button press) — editable."""
-    if not message.from_user:  # pragma: no cover — bot messages always have this
-        pass
-    user_id: int
-    # start_flow is called from a callback on a bot message; resolve the user
-    # from the callback context is handled in bot.py, so here we use chat-based
-    # bookkeeping: the session key is set by the caller via query.from_user.id.
     raise NotImplementedError
 
 
