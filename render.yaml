@@ -8,7 +8,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: BOT_TOKEN
-        value: "9026860964:AAHr3mkWqgNpOBnWzUIIMBZC6RzipJ7jKvM"
+        sync: false 
       - key: CHANNEL_ID
         value: "@banera_exe"
       - key: CHANNEL_URL
